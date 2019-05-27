@@ -14,13 +14,15 @@ namespace LinQProj
             // LinqSelect();
             //LinqWhere();
             //LinqUpperLower();
-            LinqMultiplejoins();
+            //LinqMultiplejoins();
+            //LinqGroupBy();
             //LinqOrderBy();
+            //LinqOrderByThenBy();
+            LinqLeftJoin();
 
-
-//            using (employeeEntities context = new employeeEntities())
-//            {
-//                // Insert Data into Table
+            //            using (employeeEntities context = new employeeEntities())
+            //            {
+            //                // Insert Data into Table
 
             //                student std1 = new student
             //                {
@@ -134,7 +136,7 @@ namespace LinQProj
         {
             using (employeeEntities context = new employeeEntities())
             {
-                List<student> studList = context.students.ToList();
+                
                 
             }
         }
@@ -146,6 +148,7 @@ namespace LinQProj
                 List<student> stud = context.students.ToList();
                 var stuvar = from s in stud
                     orderby s.name
+                    
                     select s;
                 foreach (var i in stuvar)
                 {
@@ -173,6 +176,67 @@ namespace LinQProj
                 Console.WriteLine(a);
                 Console.ReadLine();
             }
+        }
+
+        public static void LinqGroupBy()
+        {
+            using (employeeEntities context = new employeeEntities())
+            {
+                var a = (from tbl in context.tblUsers.ToList()
+                    group tbl by tbl.Email 
+                    into g
+                    select new  LinqMethods
+                    {
+                        Email = g.Key,
+                        Count = g.Count()
+
+
+                    }).ToList() ;
+                Console.WriteLine(a);
+                Console.ReadLine();
+            }
+
+        }
+
+        public static void LinqOrderByThenBy()
+        {
+            using (employeeEntities context = new employeeEntities())
+            {
+                List<tblEmployee> emplist = context.tblEmployees.ToList();
+                var a = (from tbl in emplist
+                    .OrderBy(x => x.LastName)
+                    .ThenBy(y => y.FirstName)
+                        select tbl).ToList();
+                foreach (var x in a)
+                {
+                    Console.WriteLine(a);
+
+                }
+                Console.ReadLine();
+            }
+        }
+
+
+        public static void FirstLastSingleOrDefault()
+        {
+
+        }
+
+        public static void LinqLeftJoin()
+        {
+            using (employeeEntities context = new employeeEntities())
+            {
+                var d = (from tbl in context.tblEmployees
+                    join tbl2 in context.tblUsers
+                        on tbl.FirstName equals tbl2.Name
+                        into tbl3
+                    from subtbl in tbl3.DefaultIfEmpty()
+                    select new
+                    {
+                        tbl.FirstName, Email = subtbl.Email ?? string.Empty
+                    }).ToList();
+            }
+
         }
     }
 }
