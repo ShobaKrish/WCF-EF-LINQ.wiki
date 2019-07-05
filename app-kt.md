@@ -53,3 +53,21 @@ then default transaction code=miscellaneous
 For central print, we create pac file 
 
 Based on transaction code , we give print file
+
+
+Request category,
+Adhoc
+Batch
+
+xpath - dynamic read value 
+
+
+3cm - team 
+
+File name generation:
+IMB generation
+
+AVS validation
+
+
+
